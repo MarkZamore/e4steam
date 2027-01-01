@@ -64,13 +64,13 @@ def notice(author_sha: str, source: dict):
     return ('LANMinecraft native-lan-ui-v2 distribution, based on e4steam by Kamilchik.\n'
             'Author license, NOTICE and third-party notices are retained unchanged.\n'
             'Original artifact SHA256: ' + author_sha + '\n'
-            'Source commit: ' + prior.SOURCE_COMMIT + '\n'
+            'Source commit: ' + source.get('fabric264', prior.SOURCE_COMMIT) + '\n'
             'Removes the additional LAN Settings widget and native-screen redirects.\n'
             'Before native integrated LAN publication, applies only configured lanOnlineMode.\n'
             'Game mode, commands, PvP, player capacity and port are not applied by this hook.\n'
             'Steam authentication, invitations, transport and native libraries retain author bytes.\n'
             'Changed entries: ' + ', '.join(sorted(CHANGED)) + '.\n'
-            'Auth source patch SHA256: ' + source['sourcePatches'][1]['sha256'] + '\n'
+            + ('Fabric source bundle SHA256: ' if 'fabric264' in source else 'Auth source patch SHA256: ') + source['sourcePatches'][1]['sha256'] + '\n'
             'This is a declared downstream distribution, not an unmodified author release.\n').encode('utf-8')
 
 
